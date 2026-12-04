@@ -363,3 +363,40 @@ class EvrmoreRegtest(EvrmoreTestnet):
     RPC_PORT = 18443
     PEERS = []
     REORG_LIMIT = 1000
+
+
+
+class EvrmoreDevnet(EvrmoreTestnet):
+    '''Development chain (-devnet): SHA256d, 80-byte headers, every deployment always active,
+    no airdrop. Values from CDevNetParams (integration/all devnet: genesis
+    of feat/devnet, P2AH prefix and the newer burn addresses).'''
+    NET = "devnet"
+    XPUB_VERBYTES = bytes.fromhex("030E8245")      # "edub"
+    XPRV_VERBYTES = bytes.fromhex("030E7E0A")      # "edrv"
+    P2PKH_VERBYTE = bytes([132])                   # 'v'
+    P2SH_VERBYTES = [bytes([135])]                 # 'w'
+    WIF_BYTE = bytes([232])
+    P2AH_VERBYTE = bytes([100])                    # 'h'
+    BURN_MINT_ADDRESS = 'vEBurnMintXXXXXXXXXXXXXXXXXXXSiN4H'
+    BURN_ADDRESSES = (
+        'vEissueAssetXXXXXXXXXXXXXXXXZt1TKa',
+        'vEReissueAssetXXXXXXXXXXXXXXWCBKyR',
+        'vEissueSubAssetXXXXXXXXXXXXXXyq78q',
+        'vEissueUniqueAssetXXXXXXXXXXVUTkea',
+        'vEissueMsgChanneLAssetXXXXXXUAwhs2',
+        'vEissueQuaLifierXXXXXXXXXXXXUE9Wur',
+        'vEissueSubQuaLifierXXXXXXXXXXMQETW',
+        'vEissueRestrictedXXXXXXXXXXXcg3XfK',
+        'vEaddTagBurnXXXXXXXXXXXXXXXXbCtYkC',
+        'vEissueMineabLeAssetXXXXXXXXZJMn8g',
+        'vEBurnXXXXXXXXXXXXXXXXXXXXXXW3pEUF',
+        'vEBurnMintXXXXXXXXXXXXXXXXXXXSiN4H',
+    )
+    GENESIS_HASH = ('0000215c7586b38ea18a559a3e7e7f237c02a982e30d29abbf340e78efb3ee0f')
+    CHAIN_SIZE = 0
+    CHAIN_SIZE_HEIGHT = 0
+    AVG_BLOCK_SIZE = 294
+    RPC_PORT = 28819
+    PEER_DEFAULT_PORTS = {'t': '50031', 's': '50032'}
+    PEERS = []
+    REORG_LIMIT = 1000
