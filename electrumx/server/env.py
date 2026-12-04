@@ -43,7 +43,8 @@ class Env(EnvBase):
 
         self.db_dir = self.required('DB_DIRECTORY')
         self.daemon_url = self.required('DAEMON_URL')
-        self.airdrop_csv_file = self.required('AIRDROP_CSV_FILE')
+        # Unclaimed outputs of the genesis airdrop; a chain without an airdrop (devnet) needs none
+        self.airdrop_csv_file = self.default('AIRDROP_CSV_FILE', None)
         if coin is not None:
             assert issubclass(coin, Coin)
             self.coin = coin

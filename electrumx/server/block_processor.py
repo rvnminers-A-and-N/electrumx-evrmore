@@ -475,15 +475,27 @@ class BlockProcessor:
         #     output index numbers
         #import csv
 
-        with open(self.airdrop_csv_file, newline='') as index_csv_file:
-            csv_indexes_read = csv.reader(index_csv_file, delimiter=',')
-            for index_item in csv_indexes_read:
-                Unclaimed_airdrop_utxo_index_set = index_item
-                # Note that it is a list at this point, but we don't want to spend the memory twice
-            self.Unclaimed_airdrop_utxo_index_set = set(list(map(int, Unclaimed_airdrop_utxo_index_set)))
+        self.Unclaimed_airdrop_utxo_index_set = self.read_airdrop_indexes(
+            self.airdrop_csv_file, getattr(self.coin, 'GENESIS_AIRDROP', False))
         #
         # Unclaimed_airdrop_utxo_index_set is what we want to import when needed
         #
+
+    @staticmethod
+    def read_airdrop_indexes(path, required):
+        '''The set of unclaimed airdrop output indexes of the genesis transaction, from a file of comma
+        separated numbers (the last non-empty row counts). A chain without an airdrop (devnet) needs no
+        file; an empty file is an empty set.'''
+        if not path:
+            if required:
+                raise ValueError('AIRDROP_CSV_FILE is required on this chain (the genesis airdrop)')
+            return set()
+        row = []
+        with open(path, newline='') as index_csv_file:
+            for index_item in csv.reader(index_csv_file, delimiter=','):
+                if any(x.strip() for x in index_item):
+                    row = index_item
+        return {int(x) for x in row if x.strip()}
 
     async def run_with_lock(self, coro):
         # Shielded so that cancellations from shutdown don't lose work.  Cancellation will

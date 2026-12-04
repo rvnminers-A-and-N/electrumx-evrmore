@@ -256,6 +256,8 @@ class Coin:
 
 class Evrmore(Coin):
     NAME = "Evrmore"
+    # The genesis block pays the airdrop: AIRDROP_CSV_FILE lists its unclaimed output indexes
+    GENESIS_AIRDROP = True
     SHORTNAME = "EVR"
     NET = "mainnet"
     XPUB_VERBYTES = bytes.fromhex("0488B21E")
@@ -377,6 +379,7 @@ class EvrmoreDevnet(EvrmoreTestnet):
     no airdrop. Values from CDevNetParams (integration/all devnet: genesis
     of feat/devnet, P2AH prefix and the newer burn addresses).'''
     NET = "devnet"
+    GENESIS_AIRDROP = False
     XPUB_VERBYTES = bytes.fromhex("030E8245")      # "edub"
     XPRV_VERBYTES = bytes.fromhex("030E7E0A")      # "edrv"
     P2PKH_VERBYTE = bytes([132])                   # 'v'
