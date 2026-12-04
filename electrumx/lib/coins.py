@@ -85,6 +85,9 @@ class Coin:
     GENESIS_ACTIVATION = 100_000_000
     # Peer discovery
     PEER_DEFAULT_PORTS = {'t': '50001', 's': '50002'}
+    # Genesis hashes a class once had by mistake: a DB that stored one still opens (db.py).
+    LEGACY_GENESIS_HASHES = ()
+    WIF_BYTE = bytes.fromhex('80')
     PEERS = []
 
     ESTIMATEFEE_MODES = (None, 'CONSERVATIVE', 'ECONOMICAL')
@@ -279,7 +282,8 @@ class Evrmore(Coin):
         'EXBurnXXXXXXXXXXXXXXXXXXXXXXZ8ZjfN',
         'EXBurnMintXXXXXXXXXXXXXXXXXXXbdK5E',
     )
-    GENESIS_HASH = ('00'*32)
+    GENESIS_HASH = ('0000007b11d0481b2420a7c656ef76775d54ab5b29ee7ea250bc768535693b05')
+    LEGACY_GENESIS_HASHES = ('00' * 32,)
     DEFAULT_MAX_SEND = 10_000_000
     
     BASIC_HEADER_SIZE = 120
@@ -337,7 +341,8 @@ class EvrmoreTestnet(Evrmore):
         'n1BurnMintXXXXXXXXXXXXXXXXXXbVTQiY',
     )
     WIF_BYTE = bytes.fromhex("EF")
-    GENESIS_HASH = ('0000007b11d0481b2420a7c656ef76775d54ab5b29ee7ea250bc768535693b05')
+    GENESIS_HASH = ('00000044bc03f8460e64bc07b080f4929b1cb96fda46b8bd806e57bfb9db82f4')
+    LEGACY_GENESIS_HASHES = ('0000007b11d0481b2420a7c656ef76775d54ab5b29ee7ea250bc768535693b05',)
     
     CHAIN_SIZE = 0
     CHAIN_SIZE_HEIGHT = 0
@@ -360,6 +365,7 @@ class EvrmoreRegtest(EvrmoreTestnet):
     '''Local regression-test chain (SHA256d, 80-byte headers; loopback only, never peers).'''
     NET = "regtest"
     GENESIS_HASH = ('5177b521d358ee45b83abbe2597a01511846c1bb3c08c14dc762a4649a7d2fc9')
+    LEGACY_GENESIS_HASHES = ()
     RPC_PORT = 18443
     PEERS = []
     REORG_LIMIT = 1000
@@ -393,6 +399,7 @@ class EvrmoreDevnet(EvrmoreTestnet):
         'vEBurnMintXXXXXXXXXXXXXXXXXXXSiN4H',
     )
     GENESIS_HASH = ('0000215c7586b38ea18a559a3e7e7f237c02a982e30d29abbf340e78efb3ee0f')
+    LEGACY_GENESIS_HASHES = ()
     CHAIN_SIZE = 0
     CHAIN_SIZE_HEIGHT = 0
     AVG_BLOCK_SIZE = 294
